@@ -4,7 +4,6 @@ int func3(int *matptr, size_t rows, size_t cols, size_t *max_row, size_t *max_co
     int max_val = *(matptr); 
     *max_row = 0;
     *max_col = 0;
-
     for (size_t i = 0; i < rows; i++) {
         for (size_t j = 0; j < cols; j++) {
             int current = *(matptr + i * cols + j);
@@ -34,7 +33,6 @@ int func16(int *matptr, size_t rows, size_t cols, int k) {
 int func25(int *matptr, size_t rows, size_t cols) {
     int sum = 0;
     size_t min_size;
-
     if (rows < cols) {
         min_size = rows;
     } 
