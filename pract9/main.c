@@ -1,15 +1,15 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "matrixfunc.h"
-#define MAX_SIZE 50
+#define MAX_SIZE 30
 
 int main(void) {
-    int mat[MAX_SIZE][MAX_SIZE];
+    int mat[MAX_SIZE * MAX_SIZE];
     size_t rows = 0, cols = 0;
     char choice;
 
     do {
-        printf("\nМЕНЮ\n");
+        printf("МЕНЮ\n");
         printf("a Задать размер матрицы (строки, столбцы)\n");
         printf("b Заполнить матрицу\n");
         printf("c Представление матрицы\n");
@@ -40,11 +40,9 @@ int main(void) {
                     break;
                 }
                 printf("Выбран пункт b. Введите элементы матрицы:\n");
-                for (size_t i = 0; i < rows; i++) {
-                    for (size_t j = 0; j < cols; j++) {
-                        scanf("%d", &mat[i][j]); 
+                for (size_t i = 0; i < rows * cols; i++) {
+                    scanf("%d", &mat[i]);
                     }
-                }
                 break;
             case 'c':
                 if (rows == 0 || cols == 0) {
@@ -54,8 +52,8 @@ int main(void) {
                 printf("Индекс\tЗначение Адрес\n");
                 for (size_t i = 0; i < rows; i++) {
                     for (size_t j = 0; j < cols; j++) {
-                        printf("[%zu][%zu]\t%d\t %lu\n", i, j, *(mat[0] + i * cols + j),
-                        (unsigned long)(mat[0] + i * cols + j));
+                        printf("[%zu][%zu]\t%d\t %lu\n", i, j, *(mat + i * cols + j),
+                        (unsigned long)(mat + i * cols + j));
                     }
                 }
                 break;
@@ -65,7 +63,7 @@ int main(void) {
                     break;
                 }
                 size_t max_i, max_j;
-                int max_val = func3(mat[0], rows, cols, &max_i, &max_j);
+                int max_val = func3(mat, rows, cols, &max_i, &max_j);
                 printf("Максимальный элемент: %d\n", max_val);
                 printf("Его индексы: строка %zu, столбец %zu\n", max_i, max_j);
                 break;
@@ -77,7 +75,7 @@ int main(void) {
                 int k;
                 printf("Введите число k: ");
                 scanf("%d", &k);
-                int sum_k = func16(mat[0], rows, cols, k);
+                int sum_k = func16(mat, rows, cols, k);
                 printf("Сумма элементов меньше %d: %d\n", k, sum_k);
                 break;
             case 'f':
@@ -85,7 +83,7 @@ int main(void) {
                     printf("Сначала задайте размер (пункт a)\n");
                     break;
                 }
-                int sum_diag = func25(mat[0], rows, cols);
+                int sum_diag = func25(mat, rows, cols);
                 printf("Сумма элементов главной диагонали: %d\n", sum_diag);
                 break;
             case 'g':
